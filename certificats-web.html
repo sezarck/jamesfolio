@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications Développement Web | James Ngnimpéa</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="certificates-data.js"></script>
+    <script src="translations.js"></script>
+
+    <style>
+        :root {
+            --bg: #0a0e1a; --card: #1a1f2e; --text: #ffffff; --text-dim: #94a3b8;
+            --primary: #3b82f6; --secondary: #a855f7; --glass: rgba(59, 130, 246, 0.12);
+            --border: rgba(59, 130, 246, 0.3); --gradient: linear-gradient(90deg, #3b82f6, #a855f7);
+        }
+        [data-theme="light"] {
+            --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --text-dim: #64748b;
+            --glass: rgba(59, 130, 246, 0.08); --border: rgba(59, 130, 246, 0.2);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; transition: background 0.4s ease, color 0.4s ease; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, 
+                var(--bg) 0%, 
+                rgba(59, 130, 246, 0.08) 25%, 
+                rgba(168, 85, 247, 0.06) 45%, 
+                rgba(59, 130, 246, 0.12) 65%, 
+                rgba(168, 85, 247, 0.08) 80%, 
+                rgba(59, 130, 246, 0.15) 92%, 
+                rgba(168, 85, 247, 0.18) 100%);
+            pointer-events: none;
+            z-index: -1;
+            animation: gradientShift 6s ease-in-out infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        .container { max-width: 1200px; margin: auto; padding: 0 5%; }
+
+        /* --- NAVIGATION --- */
+        .glass-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: var(--glass); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+        .nav-wrapper {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px; margin: auto; padding: 0 5%;
+        }
+        .logo {
+            font-size: 1.4rem; font-weight: 800; color: var(--text);
+            text-decoration: none; font-family: 'Fira Code', monospace;
+        }
+        .logo span { color: var(--primary); }
+        .nav-links {
+            display: flex; gap: 30px; list-style: none; align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-dim); text-decoration: none;
+            font-weight: 500; position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .back-btn {
+            background: var(--gradient); color: white;
+            padding: 10px 20px; border-radius: 10px;
+            text-decoration: none; font-weight: 600;
+            display: flex; align-items: center; gap: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        .lang-toggle {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+        }
+        .lang-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* --- HEADER --- */
+        .cert-header {
+            padding: 120px 0 80px; text-align: center;
+        }
+        .cert-icon {
+            width: 80px; height: 80px; background: var(--gradient);
+            border-radius: 20px; display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 30px;
+            color: white; font-size: 2rem;
+        }
+        .cert-header h1 {
+            font-size: 3rem; font-weight: 800; margin-bottom: 20px;
+            background: var(--gradient); -webkit-background-clip: text;
+            background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .cert-header p {
+            font-size: 1.2rem; color: var(--text-dim); max-width: 600px;
+            margin: 0 auto; line-height: 1.6;
+        }
+
+        /* --- CERTIFICATS GRID --- */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+        .certificate-item {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .certificate-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                transparent 0%, 
+                rgba(59, 130, 246, 0.08) 25%, 
+                rgba(168, 85, 247, 0.06) 50%, 
+                rgba(59, 130, 246, 0.08) 75%, 
+                transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .certificate-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.25);
+        }
+        .certificate-header {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; margin-bottom: 20px;
+        }
+        .certificate-title {
+            flex: 1;
+        }
+        .certificate-title h3 {
+            color: var(--text); margin-bottom: 8px;
+            font-size: 1.3rem; font-weight: 600;
+        }
+        .certificate-title p {
+            color: var(--text-dim); font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .certificate-badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .certificate-meta {
+            display: flex; justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .certificate-date {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .download-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex; align-items: center; gap: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        .view-btn {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex; align-items: center; gap: 5px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        .view-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+        .certificate-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .cert-header h1 { font-size: 2rem; }
+            .certificates-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="nav-wrapper">
+            <a href="index.html" class="back-btn">
+                <i data-lucide="arrow-left" size="18"></i>
+                <span data-translate="backToPortfolio">Retour au Portfolio</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#certificates" class="active" data-translate="certificates">Certifications</a></li>
+                <li><button id="lang-toggle" class="lang-toggle"><i data-lucide="globe" size="16"></i> EN</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="cert-header">
+        <div class="container">
+            <div class="cert-icon">
+                <i data-lucide="code" size="36"></i>
+            </div>
+            <h1 data-translate="webDev">Développement Web</h1>
+            <p data-translate="webDevCertDesc">Mes certifications et formations en développement web moderne, des fondamentaux aux technologies avancées</p>
+        </div>
+    </section>
+
+    <section id="certificates" class="container">
+        <div id="certificates-grid" class="certificates-grid">
+            <!-- Les certificats seront générés dynamiquement par JavaScript -->
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+        
+        // Générer dynamiquement les certificats de la catégorie web
+        document.addEventListener('DOMContentLoaded', () => {
+            generateCategoryCertificates('web');
+            
+            // Initialiser le système de traduction
+            initTranslation();
+        });
+    </script>
+</body>
+</html>

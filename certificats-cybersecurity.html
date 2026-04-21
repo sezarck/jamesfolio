@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications Cybersécurité | James Ngnimpéa</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="certificates-data.js"></script>
+
+    <style>
+        :root {
+            --bg: #0a0e1a; --card: #1a1f2e; --text: #ffffff; --text-dim: #94a3b8;
+            --primary: #3b82f6; --secondary: #a855f7; --glass: rgba(59, 130, 246, 0.12);
+            --border: rgba(59, 130, 246, 0.3); --gradient: linear-gradient(90deg, #3b82f6, #a855f7);
+        }
+        [data-theme="light"] {
+            --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --text-dim: #64748b;
+            --glass: rgba(59, 130, 246, 0.08); --border: rgba(59, 130, 246, 0.2);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; transition: background 0.4s ease, color 0.4s ease; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, 
+                var(--bg) 0%, 
+                rgba(59, 130, 246, 0.08) 25%, 
+                rgba(168, 85, 247, 0.06) 45%, 
+                rgba(59, 130, 246, 0.12) 65%, 
+                rgba(168, 85, 247, 0.08) 80%, 
+                rgba(59, 130, 246, 0.15) 92%, 
+                rgba(168, 85, 247, 0.18) 100%);
+            pointer-events: none;
+            z-index: -1;
+            animation: gradientShift 6s ease-in-out infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        .container { max-width: 1200px; margin: auto; padding: 0 5%; }
+
+        /* --- NAVIGATION --- */
+        .glass-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: var(--glass); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+        .nav-wrapper {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px; margin: auto; padding: 0 5%;
+        }
+        .logo {
+            font-size: 1.4rem; font-weight: 800; color: var(--text);
+            text-decoration: none; font-family: 'Fira Code', monospace;
+        }
+        .logo span { color: var(--primary); }
+        .nav-links {
+            display: flex; gap: 30px; list-style: none; align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-dim); text-decoration: none;
+            font-weight: 500; position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .back-btn {
+            background: var(--gradient); color: white;
+            padding: 10px 20px; border-radius: 10px;
+            text-decoration: none; font-weight: 600;
+            display: flex; align-items: center; gap: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        /* --- HEADER --- */
+        .cert-header {
+            padding: 120px 0 80px; text-align: center;
+        }
+        .cert-icon {
+            width: 80px; height: 80px; background: var(--gradient);
+            border-radius: 20px; display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 30px;
+            color: white; font-size: 2rem;
+        }
+        .cert-header h1 {
+            font-size: 3rem; font-weight: 800; margin-bottom: 20px;
+            background: var(--gradient); -webkit-background-clip: text;
+            background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .cert-header p {
+            font-size: 1.2rem; color: var(--text-dim); max-width: 600px;
+            margin: 0 auto; line-height: 1.6;
+        }
+
+        /* --- CERTIFICATS GRID --- */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+        .certificate-item {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .certificate-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                transparent 0%, 
+                rgba(59, 130, 246, 0.08) 25%, 
+                rgba(168, 85, 247, 0.06) 50%, 
+                rgba(59, 130, 246, 0.08) 75%, 
+                transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .certificate-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.25);
+        }
+        .certificate-header {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; margin-bottom: 20px;
+        }
+        .certificate-title {
+            flex: 1;
+        }
+        .certificate-title h3 {
+            color: var(--text); margin-bottom: 8px;
+            font-size: 1.3rem; font-weight: 600;
+        }
+        .certificate-title p {
+            color: var(--text-dim); font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .certificate-badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .certificate-meta {
+            display: flex; justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .certificate-date {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .download-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex; align-items: center; gap: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        .view-btn {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex; align-items: center; gap: 5px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        .view-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+        .certificate-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .cert-header h1 { font-size: 2rem; }
+            .certificates-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="nav-wrapper">
+            <a href="index.html" class="back-btn">
+                <i data-lucide="arrow-left" size="18"></i>
+                Retour au Portfolio
+            </a>
+            <ul class="nav-links">
+                <li><a href="#certificates" class="active">Certifications</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="cert-header">
+        <div class="container">
+            <div class="cert-icon">
+                <i data-lucide="shield" size="36"></i>
+            </div>
+            <h1>Cybersécurité</h1>
+            <p>Mes certifications en sécurité informatique, cryptographie et audit des systèmes</p>
+        </div>
+    </section>
+
+    <section id="certificates" class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <h2 class="section-title">Mes <span>Certifications</span></h2>
+            <button onclick="document.getElementById('other-certificates').scrollIntoView({behavior: 'smooth'})" 
+                    class="view-btn" 
+                    style="padding: 12px 24px; font-size: 0.9rem; border-radius: 10px; box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);">
+                <i data-lucide="plus-circle" size="16"></i>
+                Plus de certificats
+            </button>
+        </div>
+        <div id="certificates-grid" class="certificates-grid">
+            <!-- Les certificats seront générés dynamiquement par JavaScript -->
+        </div>
+    </section>
+
+    <!-- BOUTON POUR AUTRES CERTIFICATS -->
+    <div class="container" style="text-align: center; margin-top: 40px; margin-bottom: 60px;">
+        <button onclick="document.getElementById('other-certificates').scrollIntoView({behavior: 'smooth'})" 
+                class="view-btn" 
+                style="padding: 15px 30px; font-size: 1rem; border-radius: 12px; box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);">
+            <i data-lucide="plus-circle" size="20"></i>
+            Voir tous les autres certificats
+        </button>
+    </div>
+
+    <!-- SECTION MAINTENANCE -->
+    <section id="maintenance" class="container" style="margin-top: 80px; margin-bottom: 100px;">
+        <h2 class="section-title">Certifications <span>Maintenance</span></h2>
+        <div class="certificates-grid">
+            <!-- Certificat Maintenance 1 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>IT Maintenance Fundamentals</h3>
+                        <p>Fondamentaux de la maintenance informatique, diagnostic et résolution de problèmes</p>
+                    </div>
+                    <span class="certificate-badge">Fondamentaux</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Juillet 2025
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="IT_Maintenance_Fundamentals_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="IT_Maintenance_Fundamentals_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificat Maintenance 2 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Hardware Maintenance</h3>
+                        <p>Maintenance de matériel informatique, composants et dépannage matériel</p>
+                    </div>
+                    <span class="certificate-badge">Matériel</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Août 2025
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="Hardware_Maintenance_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="Hardware_Maintenance_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificat Maintenance 3 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Software Maintenance</h3>
+                        <p>Maintenance logicielle, mises à jour, optimisation et sécurité des systèmes</p>
+                    </div>
+                    <span class="certificate-badge">Logiciel</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Septembre 2025
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="Software_Maintenance_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="Software_Maintenance_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificat Maintenance 4 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Network Maintenance</h3>
+                        <p>Maintenance des réseaux, configuration d'équipements et dépannage réseau</p>
+                    </div>
+                    <span class="certificate-badge">Réseau</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Octobre 2025
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="Network_Maintenance_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="Network_Maintenance_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificat Maintenance 5 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>System Administration</h3>
+                        <p>Administration système, gestion des utilisateurs, sauvegardes et monitoring</p>
+                    </div>
+                    <span class="certificate-badge">Admin</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Novembre 2025
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="System_Administration_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="System_Administration_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificat Maintenance 6 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Preventive Maintenance</h3>
+                        <p>Maintenance préventive, planification, audits et optimisation des performances</p>
+                    </div>
+                    <span class="certificate-badge">Préventive</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Décembre 2025
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="Preventive_Maintenance_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="Preventive_Maintenance_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOUTON POUR AUTRES CERTIFICATS -->
+    <div class="container" style="text-align: center; margin-top: 40px; margin-bottom: 60px;">
+        <button onclick="document.getElementById('other-certificates').scrollIntoView({behavior: 'smooth'})" 
+                class="view-btn" 
+                style="padding: 15px 30px; font-size: 1rem; border-radius: 12px; box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);">
+            <i data-lucide="plus-circle" size="20"></i>
+            Découvrir plus de certificats
+        </button>
+    </div>
+
+    <!-- SECTION AUTRES CERTIFICATS -->
+    <section id="other-certificates" class="container" style="margin-top: 80px; margin-bottom: 100px;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <h2 class="section-title">Autres <span>Certifications</span></h2>
+            <button onclick="document.getElementById('other-certificates').scrollIntoView({behavior: 'smooth'})" 
+                    class="view-btn" 
+                    style="padding: 12px 24px; font-size: 0.9rem; border-radius: 10px; box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);">
+                <i data-lucide="plus-circle" size="16"></i>
+                Plus de certificats
+            </button>
+        </div>
+        <div class="certificates-grid">
+            <!-- Autre Certificat 1 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Project Management Professional</h3>
+                        <p>Gestion de projet, méthodologies Agile, Scrum et coordination d'équipes</p>
+                    </div>
+                    <span class="certificate-badge">Management</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Janvier 2026
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="Project_Management_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="Project_Management_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Autre Certificat 2 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Digital Marketing Essentials</h3>
+                        <p>Marketing digital, SEO, réseaux sociaux et stratégies de contenu</p>
+                    </div>
+                    <span class="certificate-badge">Marketing</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Février 2026
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="Digital_Marketing_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="Digital_Marketing_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Autre Certificat 3 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Data Science Fundamentals</h3>
+                        <p>Introduction à la science des données, analyse statistique et visualisation</p>
+                    </div>
+                    <span class="certificate-badge">Data Science</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Mars 2026
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="Data_Science_Fundamentals_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="Data_Science_Fundamentals_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Autre Certificat 4 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Machine Learning Basics</h3>
+                        <p>Fondamentaux du machine learning, algorithmes et modèles prédictifs</p>
+                    </div>
+                    <span class="certificate-badge">Machine Learning</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Avril 2026
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="Machine_Learning_Basics_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="Machine_Learning_Basics_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Autre Certificat 5 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Blockchain Development</h3>
+                        <p>Développement blockchain, smart contracts et applications décentralisées</p>
+                    </div>
+                    <span class="certificate-badge">Blockchain</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Mai 2026
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="Blockchain_Development_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="Blockchain_Development_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Autre Certificat 6 -->
+            <div class="certificate-item">
+                <div class="certificate-header">
+                    <div class="certificate-title">
+                        <h3>Artificial Intelligence Introduction</h3>
+                        <p>Introduction à l'IA, réseaux de neurones et traitement du langage naturel</p>
+                    </div>
+                    <span class="certificate-badge">AI/ML</span>
+                </div>
+                <div class="certificate-meta">
+                    <span class="certificate-date">
+                        <i data-lucide="calendar" size="14"></i>
+                        Juin 2026
+                    </span>
+                    <div class="certificate-actions">
+                        <a href="AI_Introduction_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" target="_blank" class="view-btn">
+                            <i data-lucide="eye" size="14"></i>
+                            Voir
+                        </a>
+                        <a href="AI_Introduction_certificate_jamesngnimpea06-gmail-com_XXXX.pdf" download class="download-btn">
+                            <i data-lucide="download" size="14"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+        
+        // Générer dynamiquement les certificats de la catégorie cybersecurity
+        document.addEventListener('DOMContentLoaded', () => {
+            generateCategoryCertificates('cybersecurity');
+        });
+    </script>
+</body>
+</html>
